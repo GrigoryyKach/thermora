@@ -49,96 +49,26 @@ pub fn arc_points(c: Pos2, r: f32, a0: f32, a1: f32, steps: usize) -> Vec<Pos2> 
         .collect()
 }
 
-/// Draws a line icon centred at `c` within a `size` box. Stroke 1.5, never its own colour.
+/// Draws a Lucide icon centred at `c` within a `size` box (see `lucide.rs`). Never its own colour.
 pub fn icon(p: &Painter, ic: Icon, c: Pos2, size: f32, col: Color32) {
-    let u = size / 16.0;
-    let st = Stroke::new(1.5, col);
-    let pt = |x: f32, y: f32| c + vec2(x, y) * u;
-    let line = |a: Pos2, b: Pos2| {
-        p.line_segment([a, b], st);
+    use crate::lucide::Icon as L;
+    let l = match ic {
+        Icon::Monitor => L::Gauge,
+        Icon::Specs => L::List,
+        Icon::Gear => L::Settings,
+        Icon::Close => L::X,
+        Icon::Copy => L::Copy,
+        Icon::Refresh => L::RefreshCw,
+        Icon::Chevron => L::ChevronRight,
+        Icon::Cpu => L::Cpu,
+        Icon::Gpu => L::Gpu,
+        Icon::Board => L::CircuitBoard,
+        Icon::Ram => L::MemoryStick,
+        Icon::Storage => L::HardDrive,
+        Icon::Audio => L::Volume2,
+        Icon::Network => L::Globe,
     };
-    let rect = |x0: f32, y0: f32, x1: f32, y1: f32, r: f32| {
-        p.rect_stroke(Rect::from_min_max(pt(x0, y0), pt(x1, y1)), r * u, st, StrokeKind::Middle);
-    };
-    match ic {
-        Icon::Monitor => {
-            // A gauge: an open arc and a needle.
-            p.add(Shape::line(arc_points(pt(0.0, 2.0), 6.5 * u, -2.2, 2.2, 20), st));
-            line(pt(0.0, 2.0), pt(3.2, -2.4));
-            p.circle_filled(pt(0.0, 2.0), 1.3 * u, col);
-        }
-        Icon::Specs => {
-            for y in [-4.5, 0.0, 4.5] {
-                line(pt(-6.0, y), pt(-3.5, y));
-                line(pt(-1.0, y), pt(6.5, y));
-            }
-        }
-        Icon::Gear => {
-            p.circle_stroke(pt(0.0, 0.0), 2.6 * u, st);
-            for i in 0..8 {
-                let a = i as f32 * std::f32::consts::FRAC_PI_4;
-                let d = vec2(a.sin(), -a.cos());
-                line(c + d * 5.0 * u, c + d * 7.0 * u);
-            }
-            p.circle_stroke(pt(0.0, 0.0), 5.0 * u, st);
-        }
-        Icon::Close => {
-            line(pt(-4.5, -4.5), pt(4.5, 4.5));
-            line(pt(4.5, -4.5), pt(-4.5, 4.5));
-        }
-        Icon::Copy => {
-            rect(-2.0, -2.0, 6.5, 6.5, 1.5);
-            p.add(Shape::line(vec![pt(-4.5, 2.0), pt(-4.5, -4.5), pt(2.0, -4.5)], st));
-        }
-        Icon::Refresh => {
-            p.add(Shape::line(arc_points(pt(0.0, 0.0), 5.5 * u, 0.6, 5.6, 22), st));
-            line(pt(2.2, -6.4), pt(4.2, -4.2));
-            line(pt(4.2, -4.2), pt(1.2, -3.4));
-        }
-        Icon::Chevron => {
-            line(pt(-2.0, -4.0), pt(2.5, 0.0));
-            line(pt(2.5, 0.0), pt(-2.0, 4.0));
-        }
-        Icon::Cpu => {
-            rect(-4.0, -4.0, 4.0, 4.0, 1.0);
-            for v in [-2.0, 2.0] {
-                line(pt(v, -6.5), pt(v, -4.0));
-                line(pt(v, 4.0), pt(v, 6.5));
-                line(pt(-6.5, v), pt(-4.0, v));
-                line(pt(4.0, v), pt(6.5, v));
-            }
-        }
-        Icon::Gpu => {
-            rect(-7.0, -4.0, 7.0, 4.0, 1.5);
-            p.circle_stroke(pt(-2.5, 0.0), 2.2 * u, st);
-            line(pt(2.0, -1.5), pt(5.0, -1.5));
-            line(pt(2.0, 1.5), pt(5.0, 1.5));
-        }
-        Icon::Board => {
-            rect(-6.0, -6.0, 6.0, 6.0, 1.5);
-            rect(-3.5, -3.5, 0.5, 0.5, 0.5);
-            line(pt(3.0, -3.5), pt(3.0, 3.5));
-        }
-        Icon::Ram => {
-            rect(-7.0, -3.5, 7.0, 3.0, 1.0);
-            for x in [-4.0, -1.0, 2.0, 5.0] {
-                line(pt(x, 3.0), pt(x, 5.0));
-            }
-        }
-        Icon::Storage => {
-            rect(-6.5, -3.5, 6.5, 3.5, 2.0);
-            p.circle_filled(pt(4.0, 0.0), 1.0 * u, col);
-        }
-        Icon::Audio => {
-            p.add(Shape::line(vec![pt(-5.0, -2.0), pt(-2.0, -2.0), pt(2.0, -5.0), pt(2.0, 5.0), pt(-2.0, 2.0), pt(-5.0, 2.0), pt(-5.0, -2.0)], st));
-            p.add(Shape::line(arc_points(pt(2.0, 0.0), 4.0 * u, 0.9, 2.2, 8), st));
-        }
-        Icon::Network => {
-            p.circle_stroke(pt(0.0, 0.0), 6.0 * u, st);
-            line(pt(-6.0, 0.0), pt(6.0, 0.0));
-            p.add(Shape::line(arc_points(pt(0.0, 0.0), 6.0 * u, 0.0, std::f32::consts::PI, 12).iter().map(|q| pos2(c.x + (q.x - c.x) * 0.45, q.y)).collect(), st));
-        }
-    }
+    crate::lucide::paint(p, l, c, size, col);
 }
 
 /// The official artwork, pre-rendered at the sizes that land on whole pixels at 1x, 1.25x, 1.5x, 2x and 3x for a

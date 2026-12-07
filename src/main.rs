@@ -20,6 +20,7 @@ mod download;
 #[allow(dead_code)]
 mod i18n;
 mod ipc;
+mod lucide;
 mod model;
 #[allow(dead_code)]
 mod nimvoro;

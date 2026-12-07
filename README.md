@@ -29,7 +29,7 @@ Windows does not give apps the processor's temperature sensors; reading them nee
 - **Settings, CPU temperature access, Disable** removes the helper and its task. PawnIO stays installed; remove it under Windows Apps if you want.
 - Intel processors only for now. AMD processors show a dash and a note.
 
-Licences: PawnIO is GPL-2.0-or-later with an exception for programs that talk to it only through its device interface, which is all Thermora does; its modules are LGPL-2.1. Thermora ships no part of PawnIO.
+Licences: PawnIO is GPL-2.0-or-later with an exception for programs that talk to it only through its device interface, which is all Thermora does; its modules are LGPL-2.1. Thermora ships no part of PawnIO. Interface icons are from [Lucide](https://lucide.dev) (ISC licence, `assets/fonts/LICENSE-lucide.txt`): `assets/fonts/lucide.ttf` is the official `lucide-static` 1.88.0 font cut down to the glyphs in use (`tools/subset_lucide.py`).
 
 Pinned files (official sources): PawnIO setup 2.2.0 (`github.com/namazso/PawnIO.Setup`) and the PawnIO modules release 0.2.12 (`github.com/namazso/PawnIO.Modules`).
 
